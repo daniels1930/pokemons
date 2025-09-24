@@ -2,6 +2,7 @@ package ui;
 
 import java.util.Scanner;
 import model.Controller;
+import model.Pokemon;
 import model.TipoPokemon;
 
 public class Start {
@@ -19,17 +20,19 @@ public class Start {
     }
 
     public void init() {
-        String ln;
-        System.out.println("Hola mundo, bienvenido a la aplicación de pokem+on");
+        String ln = "asdafaff";
 
+        Pokemon pika = new Pokemon("Pika", TipoPokemon.ELECTRICO, 213, 23, 1);
+
+        System.out.println("Hola mundo, bienvenido a la aplicación de pokemon");
 
         System.out.println("Por favor ingresa el número de pokemons que deseas registrar: ");
 
         ln = sc.nextLine();
+
         int size = Integer.parseInt(ln);
 
         controller = new Controller(size);
-
 
         registerPokemons();
 
@@ -65,10 +68,15 @@ public class Start {
     }
 
     public void showPokemons() {
+        System.out.println("--------------------POKEMONES-------------------");
         for (int i = 0; i < controller.getPokemons().length; i++) {
+
             System.out.println("Pokemon # " + (i + 1));
             System.out.println("Nombre: " + controller.getPokemons()[i].getNombre());
-            System.out.println("Habilidad: " + controller.getPokemons()[i].getNivel());
+            System.out.println("nivel: " + controller.getPokemons()[i].getNivel());
+            System.out.println("Salud: " + controller.getPokemons()[i].getSalud());
+            System.out.println("ataque: " + controller.getPokemons()[i].getAtaque());
+            System.out.println("tipo: " + controller.getPokemons()[i].getType());
             System.out.println("---------------------------------------");
         }
     }

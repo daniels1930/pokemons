@@ -20,6 +20,7 @@ public class Controller {
         for(int i = 0; i < pokemons.length; i++) {
             if(pokemons[i] == null) {
                 pokemons[i] = new Pokemon(nombre, tipo, nivel, ataque, salud);
+                break;
             }
         }
     }
